@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="koshiyasuiの写真ポートフォリオ。ストリートフォトと人物撮影の作品を掲載しています。">
+  <meta name="theme-color" content="#111111">
+  <title>これまでの活動 — koshiyasui</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/portfolio.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">KOSHI<span>.</span></a>
+    <nav aria-label="メインナビゲーション">
+      <a class="active" href="index.html">作品</a>
+      <a href="about.html">プロフィール・制作過程</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">PHOTOGRAPHY PORTFOLIO / 2025—2026</p>
+      <h1>これまでの活動</h1>
+      <p class="intro-copy">都市の無機質な構造と、そこに存在する人の気配。</p>
+    </section>
+
+    <div class="section-topline">
+      <span>SELECTED WORKS</span>
+      <span>STREET PHOTOGRAPHY / PORTRAIT</span>
+    </div>
+
+    <div id="portfolio" class="portfolio" aria-live="polite">
+      <noscript>作品一覧を表示するにはJavaScriptを有効にしてください。</noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> KOSHIYASUI</span>
+    <a href="https://www.instagram.com/koshisnap/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+  </footer>
+
+  <dialog class="photo-dialog" id="photo-dialog" aria-label="作品詳細">
+    <button class="dialog-close" type="button" aria-label="閉じる">×</button>
+    <div class="dialog-image-wrap"><img id="dialog-image" src="" alt=""></div>
+    <div class="dialog-content">
+      <p class="eyebrow" id="dialog-category"></p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-date" id="dialog-date"></p>
+      <p id="dialog-description"></p>
+      <a id="dialog-map" href="#" target="_blank" rel="noopener noreferrer">撮影場所をGoogleマップで見る ↗</a>
+    </div>
+  </dialog>
+</body>
+</html>

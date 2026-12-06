@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<rect width="800" height="1000" fill="#202020"/>
+<path d="M0 720 L250 420 L420 600 L570 350 L800 650 V1000 H0Z" fill="#292929"/>
+<path d="M0 0 H800 V1000 H0Z" fill="none" stroke="#555" stroke-width="2"/>
+<text x="400" y="475" fill="#aaa" font-family="sans-serif" font-size="30" text-anchor="middle">YOUR PHOTO HERE</text>
+<text x="400" y="525" fill="#777" font-family="sans-serif" font-size="18" text-anchor="middle">画像を差し替えてください</text>
+</svg>
