@@ -120,6 +120,7 @@ h1 {
   color: var(--text);
   text-align: left;
   cursor: pointer;
+  transition: transform .25s ease;
 }
 .photo-card img {
   display: block;
@@ -127,10 +128,15 @@ h1 {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: #222;
-  transition: opacity .25s ease;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
 }
 
 .photo-card:hover img {
+  transform: scale(1.015);
   opacity: .88;
 }
 .photo-meta {
@@ -294,5 +300,16 @@ h1 {
 
   .award-figure figcaption {
     font-size: 8px;
+  }
+}
+
+@media (hover: none) {
+  .photo-card:hover {
+    transform: none;
+  }
+
+  .photo-card:hover img {
+    transform: none;
+    opacity: 1;
   }
 }
