@@ -127,10 +127,12 @@ h1 {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: #222;
-  filter: grayscale(100%);
-  transition: filter .25s ease, opacity .25s ease;
+  transition: opacity .25s ease;
 }
-.photo-card:hover img { filter: grayscale(0%); opacity: .88; }
+
+.photo-card:hover img {
+  opacity: .88;
+}
 .photo-meta {
   display: flex;
   justify-content: space-between;
