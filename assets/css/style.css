@@ -237,11 +237,12 @@ h1 {
 }
 
 
+
 /* Award images */
 .award-media {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   margin-top: 32px;
   align-items: start;
 }
@@ -254,15 +255,24 @@ h1 {
 .award-figure img {
   display: block;
   width: 100%;
-  height: auto;
+  max-height: 460px;
+  aspect-ratio: 4 / 5;
   object-fit: contain;
+  background: #181818;
+  filter: grayscale(100%);
+  transition: filter .25s ease, opacity .25s ease;
+}
+
+.award-figure:hover img {
+  filter: grayscale(0%);
+  opacity: .88;
 }
 
 .award-figure figcaption {
-  margin-top: 12px;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  color: #888;
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .14em;
 }
 
 .certificate-figure img {
@@ -270,10 +280,17 @@ h1 {
 }
 
 /* Smartphone */
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .award-media {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .award-figure img {
+    max-height: 300px;
+  }
+
+  .award-figure figcaption {
+    font-size: 8px;
   }
 }
-
