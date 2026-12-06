@@ -362,6 +362,7 @@ h1 {
 .award-figure {
   margin: 0;
   min-width: 0;
+  transition: transform .25s ease;
 }
 
 .award-figure img {
@@ -371,10 +372,19 @@ h1 {
   aspect-ratio: 4 / 5;
   object-fit: contain;
   background: #181818;
-  transition: opacity .25s ease;
+
+  /* 常に元のカラーで表示 */
+  filter: none !important;
+
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.award-figure:hover {
+  transform: translateY(-5px);
 }
 
 .award-figure:hover img {
+  transform: scale(1.015);
   opacity: .88;
 }
 
@@ -551,7 +561,12 @@ h1 {
     opacity: 1;
   }
 
+  .award-figure:hover {
+    transform: none;
+  }
+
   .award-figure:hover img {
+    transform: none;
     opacity: 1;
   }
 }
