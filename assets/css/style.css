@@ -422,6 +422,10 @@ h1 {
   letter-spacing: .1em;
 }
 
+.video-content {
+  min-width: 0;
+}
+
 .video-item h3 {
   margin: 0 0 8px;
   font-size: 16px;
@@ -443,6 +447,65 @@ h1 {
 
 .small-note {
   margin-top: 20px;
+}
+
+/* ==============================
+   PROCESS GALLERY
+============================== */
+
+.process-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.process-figure {
+  min-width: 0;
+  margin: 0;
+  transition: transform .25s ease;
+}
+
+.process-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #181818;
+  transition: opacity .3s ease;
+}
+
+.process-figure:hover {
+  transform: translateY(-4px);
+}
+
+.process-figure:hover img {
+  opacity: .85;
+}
+
+.process-figure figcaption {
+  padding-top: 12px;
+}
+
+.process-label {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+.process-figure h4 {
+  margin: 5px 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.process-figure figcaption p {
+  margin: 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.9;
 }
 
 /* ==============================
@@ -471,6 +534,7 @@ h1 {
 ============================== */
 
 @media (max-width: 700px) {
+
   .site-header,
   main,
   .site-footer {
@@ -545,6 +609,19 @@ h1 {
   .award-figure figcaption {
     font-size: 8px;
   }
+
+  /* PROCESS GALLERY */
+
+  .process-gallery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 22px;
+  }
+
+  .process-figure img {
+    aspect-ratio: 4 / 5;
+  }
+
 }
 
 /* ==============================
@@ -552,6 +629,7 @@ h1 {
 ============================== */
 
 @media (hover: none) {
+
   .photo-card:hover {
     transform: none;
   }
@@ -569,6 +647,15 @@ h1 {
     transform: none;
     opacity: 1;
   }
+
+  .process-figure:hover {
+    transform: none;
+  }
+
+  .process-figure:hover img {
+    opacity: 1;
+  }
+
 }
 
 /* ==============================
@@ -576,6 +663,7 @@ h1 {
 ============================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -584,4 +672,5 @@ h1 {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
+
 }
