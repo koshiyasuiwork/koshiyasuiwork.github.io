@@ -183,24 +183,6 @@ h1 {
   transition: transform .25s ease;
 }
 
-.photo-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: #222;
-  transition: transform .3s ease, opacity .3s ease;
-}
-
-.photo-card:hover {
-  transform: translateY(-5px);
-}
-
-.photo-card:hover img {
-  transform: scale(1.015);
-  opacity: .88;
-}
-
 .photo-meta {
   display: flex;
   justify-content: space-between;
@@ -296,6 +278,22 @@ h1 {
 }
 
 /* ==============================
+   COMMON IMAGE STYLE
+============================== */
+
+.photo-card img,
+.award-figure img,
+.process-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #181818;
+  filter: none;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+/* ==============================
    ABOUT
 ============================== */
 
@@ -318,14 +316,6 @@ h1 {
   max-width: 700px;
   color: #b5b5b5;
   line-height: 2.15;
-}
-
-.text-link {
-  display: inline-block;
-  margin-top: 12px;
-  padding-bottom: 3px;
-  border-bottom: 1px solid #777;
-  font-size: 11px;
 }
 
 /* ==============================
@@ -360,55 +350,40 @@ h1 {
 }
 
 .award-figure {
-  margin: 0;
   min-width: 0;
+  margin: 0;
   transition: transform .25s ease;
 }
 
 .award-figure img {
-  display: block;
-  width: 100%;
-  max-height: 460px;
-  aspect-ratio: 4 / 5;
-  object-fit: contain;
-  background: #181818;
-
-  /* 常に元のカラーで表示 */
-  filter: none !important;
-
-  transition: transform .3s ease, opacity .3s ease;
-}
-
-.award-figure:hover {
-  transform: translateY(-5px);
-}
-
-.award-figure:hover img {
-  transform: scale(1.015);
-  opacity: .88;
+  max-width: 320px;
 }
 
 .award-figure figcaption {
+  max-width: 320px;
   padding-top: 10px;
   color: var(--muted);
   font-size: 10px;
   letter-spacing: .14em;
 }
 
+/* CERTIFICATE */
+
 .certificate-figure img {
+  object-fit: contain;
   background: #fff;
 }
 
 /* ==============================
-   VIDEO LIST
+   PROCESS LIST
 ============================== */
 
-.video-list {
+.process-list {
   margin-top: 26px;
   border-top: 1px solid var(--line);
 }
 
-.video-item {
+.process-item {
   display: grid;
   grid-template-columns: 54px 1fr;
   gap: 18px;
@@ -416,39 +391,28 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
-.video-number {
+.process-number {
   color: #777;
   font-size: 12px;
   letter-spacing: .1em;
 }
 
-.video-content {
+.process-content {
   min-width: 0;
 }
 
-.video-item h3 {
+.process-item h3 {
   margin: 0 0 8px;
   font-size: 16px;
   font-weight: 500;
 }
 
-.video-item p {
+.process-item p {
   max-width: 650px;
   margin: 0 0 12px;
   color: #aaa;
   font-size: 12px;
 }
-
-.placeholder-note,
-.small-note {
-  color: #777;
-  font-size: 10px;
-}
-
-.small-note {
-  margin-top: 20px;
-}
-
 
 /* ==============================
    PROCESS GALLERY
@@ -469,26 +433,11 @@ h1 {
 }
 
 .process-figure img {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4 / 5;
-  object-fit: contain;
-  object-position: left center;
-  background: #181818;
-  transition: opacity .3s ease;
-}
-
-.process-figure:hover {
-  transform: translateY(-4px);
-}
-
-.process-figure:hover img {
-  opacity: .85;
+  max-width: 280px;
 }
 
 .process-figure figcaption {
-  max-width: 320px;
+  max-width: 280px;
   padding-top: 12px;
 }
 
@@ -512,31 +461,96 @@ h1 {
   line-height: 1.9;
 }
 
-/* MOBILE */
+/* ==============================
+   PHOTO HOVER
+============================== */
+
+.photo-card:hover {
+  transform: translateY(-4px);
+}
+
+.photo-card:hover img,
+.award-figure:hover img {
+  transform: scale(1.015);
+  opacity: .88;
+}
+
+.award-figure:hover {
+  transform: translateY(-4px);
+}
+
+.process-figure:hover {
+  transform: translateY(-4px);
+}
+
+.process-figure:hover img {
+  opacity: .85;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
 
 @media (max-width: 700px) {
-  .process-gallery {
+
+  .site-header {
+    width: calc(100% - 36px);
+  }
+
+  .site-header nav {
+    gap: 14px;
+  }
+
+  main {
+    width: calc(100% - 36px);
+  }
+
+  .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .award-media,
+  .process-gallery {
     gap: 12px;
   }
 
+  .award-figure img,
   .process-figure img {
     max-width: 100%;
   }
 
+  .award-figure figcaption,
   .process-figure figcaption {
     max-width: 100%;
   }
+
+  .process-item {
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+  }
+
+  .dialog-content {
+    padding: 20px;
+  }
 }
 
-/* TOUCH DEVICE */
+/* ==============================
+   TOUCH DEVICE
+============================== */
 
 @media (hover: none) {
+
+  .photo-card:hover,
+  .award-figure:hover,
   .process-figure:hover {
     transform: none;
   }
 
+  .photo-card:hover img,
+  .award-figure:hover img,
   .process-figure:hover img {
+    transform: none;
     opacity: 1;
   }
 }
